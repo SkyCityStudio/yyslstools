@@ -1,0 +1,210 @@
+name: Generate Update Manifest
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "files/**"
+      - "release_meta.json"
+      - ".github/workflows/generate-manifest.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: generate-manifest
+  cancel-in-progress: false
+
+jobs:
+  build-manifest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Fetch existing manifest branch (if any)
+        run: |
+          mkdir -p /tmp/prev_manifest
+          if git fetch --depth=1 origin manifest:refs/remotes/origin/manifest 2>/dev/null; then
+            git show origin/manifest:manifest.json > /tmp/prev_manifest/manifest.json || rm -f /tmp/prev_manifest/manifest.json
+          fi
+
+      - name: Scan files and build manifest.json
+        env:
+          COMMIT_SHA: ${{ github.sha }}
+        run: |
+          python3 - <<'PY'
+          import datetime
+          import hashlib
+          import json
+          import os
+          import sys
+
+          MAX_FILE_BYTES = 100 * 1024 * 1024
+          FILES_ROOT = "files"
+          META_PATH = "release_meta.json"
+          PREV_MANIFEST_PATH = "/tmp/prev_manifest/manifest.json"
+          OUT_DIR = "/tmp/manifest_out"
+          OUT_PATH = os.path.join(OUT_DIR, "manifest.json")
+
+          PROTECTED_NAMES = {
+              "config.ini",
+              "license.dat",
+              "gear_cultivate_state.json",
+              ".yysls_manifest.json",
+          }
+          PROTECTED_PREFIXES = ("macros/",)
+
+          def normalize_rel(raw: str) -> str | None:
+              if not raw or not isinstance(raw, str):
+                  return None
+              norm = raw.strip().replace("\\", "/").lstrip("/")
+              if not norm or norm.endswith("/"):
+                  return None
+              segs = norm.split("/")
+              for s in segs:
+                  if not s or s in (".", "..") or ":" in s:
+                      return None
+              return norm
+
+          def is_protected(rel: str) -> bool:
+              low = rel.lower()
+              if any(low.startswith(p) for p in PROTECTED_PREFIXES):
+                  return True
+              return os.path.basename(low) in PROTECTED_NAMES
+
+          def md5_file(path: str) -> str:
+              h = hashlib.md5()
+              with open(path, "rb") as f:
+                  while True:
+                      chunk = f.read(1024 * 1024)
+                      if not chunk:
+                          break
+                      h.update(chunk)
+              return h.hexdigest().lower()
+
+          if not os.path.isdir(FILES_ROOT):
+              sys.exit("ERROR: files/ directory does not exist.")
+
+          meta = {}
+          if os.path.isfile(META_PATH):
+              with open(META_PATH, "r", encoding="utf-8-sig") as f:
+                  meta = json.load(f)
+
+          prev = {}
+          if os.path.isfile(PREV_MANIFEST_PATH):
+              try:
+                  with open(PREV_MANIFEST_PATH, "r", encoding="utf-8-sig") as f:
+                      prev = json.load(f)
+              except Exception:
+                  prev = {}
+
+          entries = []
+          oversized = []
+          for dirpath, _, filenames in os.walk(FILES_ROOT):
+              for name in filenames:
+                  full = os.path.join(dirpath, name)
+                  rel = os.path.relpath(full, FILES_ROOT).replace("\\", "/")
+                  norm = normalize_rel(rel)
+                  if not norm or is_protected(norm):
+                      continue
+                  size = os.path.getsize(full)
+                  if size > MAX_FILE_BYTES:
+                      oversized.append((norm, size))
+                      continue
+                  entries.append({
+                      "path": norm,
+                      "size": size,
+                      "md5": md5_file(full),
+                  })
+
+          if oversized:
+              for p, s in oversized:
+                  print(f"ERROR: file exceeds 100 MiB: {p} ({s / 1024 / 1024:.2f} MiB)", file=sys.stderr)
+              sys.exit(1)
+
+          entries.sort(key=lambda e: e["path"].lower())
+          current_paths_lower = {e["path"].lower() for e in entries}
+
+          manifest_hash_input = "\n".join(f"{e['path']}:{e['size']}:{e['md5']}" for e in entries).encode("utf-8")
+          manifest_hash = hashlib.sha256(manifest_hash_input).hexdigest().lower()
+
+          deleted_map = {}
+          for old_del in prev.get("deleted_files", []) or []:
+              norm = normalize_rel(old_del)
+              if norm and not is_protected(norm) and norm.lower() not in current_paths_lower:
+                  deleted_map[norm.lower()] = norm
+
+          for prev_item in prev.get("files", []) or []:
+              norm = normalize_rel(prev_item.get("path", "") if isinstance(prev_item, dict) else "")
+              if norm and not is_protected(norm) and norm.lower() not in current_paths_lower:
+                  deleted_map[norm.lower()] = norm
+
+          for extra_del in meta.get("extra_deleted_files", []) or []:
+              norm = normalize_rel(extra_del)
+              if norm and not is_protected(norm) and norm.lower() not in current_paths_lower:
+                  deleted_map[norm.lower()] = norm
+
+          deleted_files = sorted(deleted_map.values(), key=lambda x: x.lower())
+
+          enabled = bool(meta.get("enabled", True))
+          version_label = str(meta.get("version_label", "")).strip()
+          changelog = str(meta.get("changelog", "")).strip()
+          mirrors = meta.get("mirrors", []) if isinstance(meta.get("mirrors"), list) else []
+
+          prev_rev = int(prev.get("revision", 0) or 0)
+          same_payload = (
+              prev_rev > 0
+              and prev.get("manifest_hash") == manifest_hash
+              and bool(prev.get("enabled", True)) == enabled
+              and str(prev.get("version_label", "")).strip() == version_label
+              and str(prev.get("changelog", "")).strip() == changelog
+              and (prev.get("mirrors", []) or []) == mirrors
+              and (prev.get("deleted_files", []) or []) == deleted_files
+          )
+          revision = prev_rev if same_payload else (prev_rev + 1)
+
+          manifest = {
+              "schema_version": 1,
+              "enabled": enabled,
+              "revision": revision,
+              "commit_sha": os.environ["COMMIT_SHA"],
+              "generated_at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+              "version_label": version_label,
+              "changelog": changelog,
+              "manifest_hash": manifest_hash,
+              "file_prefix": FILES_ROOT,
+              "mirrors": mirrors,
+              "files": entries,
+              "deleted_files": deleted_files,
+          }
+
+          os.makedirs(OUT_DIR, exist_ok=True)
+          with open(OUT_PATH, "w", encoding="utf-8", newline="\n") as f:
+              json.dump(manifest, f, ensure_ascii=False, indent=2)
+              f.write("\n")
+
+          total_mb = sum(e["size"] for e in entries) / (1024 * 1024)
+          print(f"Generated manifest.json: revision={revision}, files={len(entries)}, total={total_mb:.2f} MiB, deleted={len(deleted_files)}")
+          PY
+
+      - name: Force push orphan manifest branch
+        run: |
+          rm -rf /tmp/manifest_repo
+          mkdir -p /tmp/manifest_repo
+          cd /tmp/manifest_repo
+          git init -q
+          git checkout --orphan manifest
+          cp /tmp/manifest_out/manifest.json ./manifest.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add manifest.json
+          git commit -m "chore(manifest): update manifest for ${GITHUB_SHA:0:8}"
+          git remote add origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git push --force origin HEAD:refs/heads/manifest
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
