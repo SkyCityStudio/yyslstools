@@ -7,13 +7,6 @@
   ],
   "mirrors": [
     {
-      "id": "ghfast",
-      "type": "raw_proxy",
-      "manifest_only": false,
-      "max_file_bytes": 0,
-      "template": "https://ghfast.top/https://raw.githubusercontent.com/{owner}/{repo}/{ref}/{path}"
-    },
-    {
       "id": "gh-proxy",
       "type": "raw_proxy",
       "manifest_only": false,
@@ -26,6 +19,13 @@
       "manifest_only": false,
       "max_file_bytes": 0,
       "template": "https://wget.la/https://raw.githubusercontent.com/{owner}/{repo}/{ref}/{path}"
+    },
+    {
+      "id": "ghfast",
+      "type": "raw_proxy",
+      "manifest_only": false,
+      "max_file_bytes": 0,
+      "template": "https://ghfast.top/https://raw.githubusercontent.com/{owner}/{repo}/{ref}/{path}"
     },
     {
       "id": "ghproxy-net",
