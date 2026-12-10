@@ -10,7 +10,6 @@
         "dependencies": {
           "AdonisUI": "1.17.1",
           "AdonisUI.ClassicTheme": "1.17.1",
-          "BouncyCastle.Cryptography": "2.4.0",
           "Melanchall.DryWetMidi": "8.0.3",
           "Microsoft.ML.OnnxRuntime": "1.20.1",
           "Nodify": "7.2.0",
@@ -53,14 +52,6 @@
           "lib/net5.0-windows7.0/AdonisUI.ClassicTheme.dll": {
             "assemblyVersion": "1.17.1.0",
             "fileVersion": "1.17.1.0"
-          }
-        }
-      },
-      "BouncyCastle.Cryptography/2.4.0": {
-        "runtime": {
-          "lib/net6.0/BouncyCastle.Cryptography.dll": {
-            "assemblyVersion": "2.0.0.0",
-            "fileVersion": "2.4.0.33771"
           }
         }
       },
@@ -265,13 +256,6 @@
       "sha512": "sha512-SMTro4yZ22iNczHII3osyrcuBnH69sRmQsUhV5lg7NPdPZWkYaULK0OtyVriDynmNGqqwRwJ+t4Sc0hBK7jT0g==",
       "path": "adonisui.classictheme/1.17.1",
       "hashPath": "adonisui.classictheme.1.17.1.nupkg.sha512"
-    },
-    "BouncyCastle.Cryptography/2.4.0": {
-      "type": "package",
-      "serviceable": true,
-      "sha512": "sha512-SwXsAV3sMvAU/Nn31pbjhWurYSjJ+/giI/0n6tCrYoupEK34iIHCuk3STAd9fx8yudM85KkLSVdn951vTng/vQ==",
-      "path": "bouncycastle.cryptography/2.4.0",
-      "hashPath": "bouncycastle.cryptography.2.4.0.nupkg.sha512"
     },
     "Melanchall.DryWetMidi/8.0.3": {
       "type": "package",
