@@ -1,0 +1,420 @@
+{
+  "schema_version": 1,
+  "enabled": true,
+  "revision": 12,
+  "commit_sha": "5d8b965b13bc7c9008b4f5a2138fbe82c6001d3a",
+  "generated_at": "2026-12-12T08:07:15Z",
+  "version_label": "1.3.0",
+  "changelog": "升级全新 GitHub 加速增量更新通道与 HUD 资源 50MB 分卷原生直读。",
+  "manifest_hash": "3e25c2941916d2ba997c01907df166e6f5f3715df9d30f91f94bdd7167aa5c33",
+  "file_prefix": "files",
+  "mirrors": [
+    {
+      "id": "gh-proxy",
+      "type": "raw_proxy",
+      "manifest_only": false,
+      "max_file_bytes": 0,
+      "template": "https://gh-proxy.com/https://raw.githubusercontent.com/{owner}/{repo}/{ref}/{path}"
+    },
+    {
+      "id": "wget-la",
+      "type": "raw_proxy",
+      "manifest_only": false,
+      "max_file_bytes": 0,
+      "template": "https://wget.la/https://raw.githubusercontent.com/{owner}/{repo}/{ref}/{path}"
+    },
+    {
+      "id": "ghfast",
+      "type": "raw_proxy",
+      "manifest_only": false,
+      "max_file_bytes": 0,
+      "template": "https://ghfast.top/https://raw.githubusercontent.com/{owner}/{repo}/{ref}/{path}"
+    },
+    {
+      "id": "ghproxy-net",
+      "type": "raw_proxy",
+      "manifest_only": false,
+      "max_file_bytes": 0,
+      "template": "https://ghproxy.net/https://raw.githubusercontent.com/{owner}/{repo}/{ref}/{path}"
+    },
+    {
+      "id": "jsdmirror",
+      "type": "jsdelivr",
+      "manifest_only": true,
+      "max_file_bytes": 20971520,
+      "template": "https://cdn.jsdmirror.com/gh/{owner}/{repo}@{ref}/{path}"
+    }
+  ],
+  "files": [
+    {
+      "path": "AdonisUI.ClassicTheme.dll",
+      "size": 293888,
+      "md5": "9e7a433fdb407cf63bc52cbb2657994a"
+    },
+    {
+      "path": "AdonisUI.dll",
+      "size": 168448,
+      "md5": "01c30f36fc125e82e8742a88a748ccfb"
+    },
+    {
+      "path": "Assets/Agent/macro_炸鱼/session.json",
+      "size": 26,
+      "md5": "35cba93167461adf36954f57075db64f"
+    },
+    {
+      "path": "Assets/Agent/wf_182d8db6f1494def99dcea789c4ac2d8/session.json",
+      "size": 50,
+      "md5": "666d354bfd9203ea9ae88aa5ce85db60"
+    },
+    {
+      "path": "Assets/Agent/wf_3920ad07d5aa4672ac49795bc323d1fb/session.json",
+      "size": 50,
+      "md5": "666d354bfd9203ea9ae88aa5ce85db60"
+    },
+    {
+      "path": "Assets/Agent/wf_949fb0be98184e59ba342b52ab6aa6ca/session.json",
+      "size": 50,
+      "md5": "666d354bfd9203ea9ae88aa5ce85db60"
+    },
+    {
+      "path": "Assets/Common/monthly_gift.bmp",
+      "size": 16926,
+      "md5": "259b92de4c418b901d42b979f745987f"
+    },
+    {
+      "path": "Assets/Common/xiaojinku_obtained.bmp",
+      "size": 8718,
+      "md5": "066af46366a32ab12519d8160eed7047"
+    },
+    {
+      "path": "Assets/Help/deepseek-api-key.html",
+      "size": 19101,
+      "md5": "cd01b33f358c0d4e775362361c04a54b"
+    },
+    {
+      "path": "Assets/Woodcutting/pic1.bmp",
+      "size": 2614,
+      "md5": "a8106f2f85ecc2ad84f9c2ec38766c2f"
+    },
+    {
+      "path": "Assets/Woodcutting/pic2.bmp",
+      "size": 10846,
+      "md5": "679fcf782dcf52e390474b39002bcbb1"
+    },
+    {
+      "path": "Assets/Woodcutting/pic3.bmp",
+      "size": 2406,
+      "md5": "05943b504fde5dee72f1c0e909a1790c"
+    },
+    {
+      "path": "Assets/Woodcutting/pic4.bmp",
+      "size": 2342,
+      "md5": "a5b8b1aac4b6a72dd2f623bc5c6097a3"
+    },
+    {
+      "path": "Assets/Woodcutting/pic5.bmp",
+      "size": 2406,
+      "md5": "6b2b5b2eb1fac60fa63572310705983d"
+    },
+    {
+      "path": "Assets/Woodcutting/pic_continue1.bmp",
+      "size": 18534,
+      "md5": "128c7fa813ecdfbd6d8bc3d1465bc058"
+    },
+    {
+      "path": "Assets/Woodcutting/pic_continue2.bmp",
+      "size": 10878,
+      "md5": "22cb64e2e2545666ad81d096867c32d0"
+    },
+    {
+      "path": "Assets/Woodcutting/pic_exit1.bmp",
+      "size": 3882,
+      "md5": "f6f05d54e93dc88484351159d9d5e4a7"
+    },
+    {
+      "path": "Assets/Workflows/.gitkeep",
+      "size": 0,
+      "md5": "d41d8cd98f00b204e9800998ecf8427e"
+    },
+    {
+      "path": "Assets/Workflows/182d8db6f1494def99dcea789c4ac2d8/graph.json",
+      "size": 3200,
+      "md5": "ed89245292da40ec1f3a499cf34f4c14"
+    },
+    {
+      "path": "Assets/Workflows/3920ad07d5aa4672ac49795bc323d1fb/graph.json",
+      "size": 4284,
+      "md5": "8c7a8d59954c3d5a3f7c36f31051a2ab"
+    },
+    {
+      "path": "Assets/Workflows/949fb0be98184e59ba342b52ab6aa6ca/graph.json",
+      "size": 3200,
+      "md5": "b7aa54bbf4b17e301e0d667b603ad2e3"
+    },
+    {
+      "path": "Assets/Yi/sell_btn.bmp",
+      "size": 21526,
+      "md5": "7cb2ec3a749d6c6117b88f17164ff0e4"
+    },
+    {
+      "path": "libs/best-det.onnx",
+      "size": 38473302,
+      "md5": "835cc8af77a46a6f107b366941f60b1b"
+    },
+    {
+      "path": "libs/best-det_ddcj.onnx",
+      "size": 38783419,
+      "md5": "03b5ae67995c4e6ff662b4d531eb2fe3"
+    },
+    {
+      "path": "libs/best-shuadu.onnx",
+      "size": 39256580,
+      "md5": "be456011819b8591c54785206d55be22"
+    },
+    {
+      "path": "libs/best-tigerbone.onnx",
+      "size": 38770114,
+      "md5": "7c8fddeab0333d172c75cdfed32f7f6f"
+    },
+    {
+      "path": "libs/chess/ch_PP-OCRv5_rec_mobile.onnx",
+      "size": 16631306,
+      "md5": "0a10f3e80160ed99b59391738814c320"
+    },
+    {
+      "path": "libs/chess/pikafish.exe",
+      "size": 6944256,
+      "md5": "420f9b69f4db6e764bb53a0d3c62a34e"
+    },
+    {
+      "path": "libs/chess/pikafish.nnue",
+      "size": 50706378,
+      "md5": "43819bf90a990918a71897339b3b9cb9"
+    },
+    {
+      "path": "libs/chess/ppocrv5_dict.txt",
+      "size": 74012,
+      "md5": "03bf9f8950975633cc5f12ad94952e2f"
+    },
+    {
+      "path": "libs/DirectML.dll",
+      "size": 14021152,
+      "md5": "7982ce756c6e8c8f6bab62eb1902b714"
+    },
+    {
+      "path": "libs/icon.ico",
+      "size": 29953,
+      "md5": "213817210a311f856868736c2a229b6f"
+    },
+    {
+      "path": "libs/icon.png",
+      "size": 29931,
+      "md5": "b1085f9fb4387cefdb5b4b2d431f709c"
+    },
+    {
+      "path": "libs/onnxruntime_providers_shared.dll",
+      "size": 10752,
+      "md5": "07d9f635ca10cf6f3e476c83f05737ed"
+    },
+    {
+      "path": "libs/yolo5.dll",
+      "size": 42845184,
+      "md5": "8f53267d33dda051b23d6930487ab93d"
+    },
+    {
+      "path": "libs/yy_hud_assets.pak.001",
+      "size": 52428800,
+      "md5": "0629efe7918cb1761c15de4db30a3c75"
+    },
+    {
+      "path": "libs/yy_hud_assets.pak.002",
+      "size": 52428800,
+      "md5": "a87f428adabdc2a9973c252deee810d4"
+    },
+    {
+      "path": "libs/yy_hud_assets.pak.003",
+      "size": 52428800,
+      "md5": "872cbf3c2e1d506700e73c643d362c76"
+    },
+    {
+      "path": "libs/yy_hud_assets.pak.004",
+      "size": 52428800,
+      "md5": "25f7f255495fbbbd307c97e8167dcf2c"
+    },
+    {
+      "path": "libs/yy_hud_assets.pak.005",
+      "size": 52428800,
+      "md5": "57138af0ad4e3a4b8089661bba3b9458"
+    },
+    {
+      "path": "libs/yy_hud_assets.pak.006",
+      "size": 52428800,
+      "md5": "45dc2b3e25cb8eeb9cc18d93f18a6b00"
+    },
+    {
+      "path": "libs/yy_hud_assets.pak.007",
+      "size": 43739035,
+      "md5": "6e97130f878bb5dcae29d681788fcb43"
+    },
+    {
+      "path": "libs/yy_hud_core.dll",
+      "size": 7902720,
+      "md5": "dc25b2a6a43c67b3a408eb31df3617a7"
+    },
+    {
+      "path": "materials.json",
+      "size": 2959001,
+      "md5": "8e13e63e6240d8055b83b25f2de6f2d9"
+    },
+    {
+      "path": "Melanchall.DryWetMidi.dll",
+      "size": 797184,
+      "md5": "cd429765dd2f034d4de2a8b16186c074"
+    },
+    {
+      "path": "Melanchall_DryWetMidi_Native32.dll",
+      "size": 57954,
+      "md5": "1b976d18b403ffb7d670b17a871bbfd4"
+    },
+    {
+      "path": "Melanchall_DryWetMidi_Native64.dll",
+      "size": 66926,
+      "md5": "5326dfc6840947388f19f474c28e8c55"
+    },
+    {
+      "path": "Melanchall_DryWetMidi_Native64.dylib",
+      "size": 90600,
+      "md5": "a51c6118f789a4f373ab25d98fab2988"
+    },
+    {
+      "path": "Microsoft.ML.OnnxRuntime.dll",
+      "size": 212024,
+      "md5": "9c621c0217a4612b71fdbe7854fb646d"
+    },
+    {
+      "path": "Microsoft.Windows.SDK.NET.dll",
+      "size": 24877600,
+      "md5": "a00b91c2e00b89e387705af95b72bd6e"
+    },
+    {
+      "path": "Nodify.dll",
+      "size": 278016,
+      "md5": "6d70e53cb1fc85ffdd3332b0e5396247"
+    },
+    {
+      "path": "onnxruntime.dll",
+      "size": 11569696,
+      "md5": "cd5e3b3eedbe6774b28d8fff9d0a3243"
+    },
+    {
+      "path": "onnxruntime_providers_shared.dll",
+      "size": 22048,
+      "md5": "f293fc0e45cd68bd978ee22c33454093"
+    },
+    {
+      "path": "Rotation/Data/kongfu_snapshot.json",
+      "size": 10374,
+      "md5": "fb30ea18d1d4971f52fe1b0e80b71916"
+    },
+    {
+      "path": "Rotation/Data/qishu_snapshot.json",
+      "size": 11185,
+      "md5": "f976411e82300fa9337624224d05d1d5"
+    },
+    {
+      "path": "runtimes/win-x64/native/onnxruntime.dll",
+      "size": 11569696,
+      "md5": "cd5e3b3eedbe6774b28d8fff9d0a3243"
+    },
+    {
+      "path": "runtimes/win-x64/native/onnxruntime.lib",
+      "size": 2124,
+      "md5": "60202aabc81e7d4d3f756699618a15e2"
+    },
+    {
+      "path": "runtimes/win-x64/native/onnxruntime_providers_shared.dll",
+      "size": 22048,
+      "md5": "f293fc0e45cd68bd978ee22c33454093"
+    },
+    {
+      "path": "runtimes/win-x64/native/onnxruntime_providers_shared.lib",
+      "size": 2314,
+      "md5": "e3bd4510e53ed8c1bae431d947aaaa0a"
+    },
+    {
+      "path": "runtimes/win-x86/native/onnxruntime.dll",
+      "size": 10203680,
+      "md5": "d927fc7c9756015d32c0d6010a010258"
+    },
+    {
+      "path": "runtimes/win-x86/native/onnxruntime.lib",
+      "size": 2146,
+      "md5": "8954ca67bf7ab7c00f7ae45a29b89cb4"
+    },
+    {
+      "path": "runtimes/win-x86/native/onnxruntime_providers_shared.dll",
+      "size": 20512,
+      "md5": "e5c93db80e51e9a5c6d0e11dcc7a3db5"
+    },
+    {
+      "path": "runtimes/win-x86/native/onnxruntime_providers_shared.lib",
+      "size": 2318,
+      "md5": "8822ecffa61a18793b79ba53c91d9788"
+    },
+    {
+      "path": "runtimes/win/lib/net8.0/System.Management.dll",
+      "size": 311984,
+      "md5": "e1422b4c04b923dcfe00a55290dc18a6"
+    },
+    {
+      "path": "SharpCompress.dll",
+      "size": 2481664,
+      "md5": "144049cb283dcbe1a6b45d975586aea0"
+    },
+    {
+      "path": "sound/_online_cache/muios/score-index.json",
+      "size": 3828061,
+      "md5": "8f11c50523ef77ad7f71d68044ee11a8"
+    },
+    {
+      "path": "System.Management.dll",
+      "size": 72968,
+      "md5": "bfce986befff53f3270f1476bcb11c54"
+    },
+    {
+      "path": "WinRT.Runtime.dll",
+      "size": 528944,
+      "md5": "edb1f8d15fe41838cd449141187ae032"
+    },
+    {
+      "path": "yy_probe_timer.dll",
+      "size": 618496,
+      "md5": "6ee76b0ff2595c1eab686ad012eaf503"
+    },
+    {
+      "path": "yyslsTools.deps.json",
+      "size": 12052,
+      "md5": "9b2082752458556bb8c1a0c15245aa0c"
+    },
+    {
+      "path": "yyslsTools.dll",
+      "size": 7778815,
+      "md5": "9277f957672736162f7ab83c1a600df3"
+    },
+    {
+      "path": "yyslsTools.exe",
+      "size": 327680,
+      "md5": "9ffbb331d8280b451853ea6bd15590f7"
+    },
+    {
+      "path": "yyslsTools.runtimeconfig.json",
+      "size": 515,
+      "md5": "e0f6f18f9b152bc2d8c710b0214805d6"
+    }
+  ],
+  "deleted_files": [
+    "4ECE4C.sys",
+    "BouncyCastle.Cryptography.dll",
+    "libs/yy_hud_assets.pak"
+  ]
+}
